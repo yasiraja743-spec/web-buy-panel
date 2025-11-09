@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>List Panel 📦</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+  body {
+    background: linear-gradient(-45deg, #5f2c82, #49a09d, #1e3c72, #2a5298);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    color: #f5f5f5;
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  header {
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  header button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+  }
+
+  header button:hover, header button.active {
+    background: rgba(255,255,255,0.2);
+  }
+
+  section {
+    display: none;
+    padding: 30px 20px;
+    animation: fadeIn 0.6s ease;
+  }
+
+  section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .store {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+  }
+
+  .item {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    transition: 0.4s ease;
+  }
+
+  .item:hover {
+    transform: translateY(-8px);
+  }
+
+  .item h2 { color: #fff; }
+  .item p, .desc { color: #ccc; }
+
+  .price {
+    color: #00d2ff;
+    font-weight: 600;
+    margin: 10px 0;
+  }
+
+  button.buy {
+    background: linear-gradient(45deg, #00d2ff, #3a47d5);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button.buy:hover {
+    transform: scale(1.05);
+  }
+
+  /* Profil */
+  .profile {
+    text-align: center;
+    max-width: 600px;
+    margin: auto;
+  }
+
+  .profile img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    border: 3px solid rgba(255,255,255,0.3);
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from { box-shadow: 0 0 10px #00d2ff; }
+    to { box-shadow: 0 0 25px #3a47d5; }
+  }
+
+  .profile h2 { margin-top: 10px; font-size: 1.4rem; }
+  .profile p { color: #ddd; }
+  .profile a {
+    color: #00d2ff;
+    text-decoration: none;
+  }
+
+  /* Database */
+  table {
+    width: 90%;
+    margin: auto;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  th, td {
+    padding: 12px;
+    text-align: center;
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+
+  th { background: rgba(255,255,255,0.15); }
+  tr:hover { background: rgba(255,255,255,0.1); }
+
+  footer {
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+    font-size: 0.9rem;
+  }
+
+  /* Kontrol Audio */
+  #musicControl {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    transition: 0.3s;
+  }
+  #musicControl:hover {
+    transform: scale(1.1);
+    background: rgba(255,255,255,0.2);
+  }
+</style>
+</head>
+<body>
+<header>
+  <button class="active" onclick="showSection('home')">🏠 Home</button>
+  <button onclick="showSection('profile')">👤 Profil</button>
+  <button onclick="showSection('database')">📦 Database</button>
+</header>
+
+<section id="home" class="active">
+  <h1 style="text-align:center;">𝗹𝗶𝘀𝘁𝗣𝗮𝗻𝗲𝗹 📦</h1>
+  <div class="store" id="store"></div>
+</section>
+
+<section id="profile">
+  <div class="profile">
+    <img src="https://qu.ax/nnAEz.jpg" alt="Profil">
+    <h2>Kyroproblematic</h2>
+    <p>Penyedia layanan panel murah, cepat, dan terpercaya 💫</p>
+    <p>Hubungi kami di <a href="https://wa.me/6285664633021" target="_blank">WhatsApp</a> atau <a href="https://instagram.com/" target="_blank">Instagram</a></p>
+  </div>
+</section>
+
+<section id="database">
+  <h2 style="text-align:center;">📊 Data Pemesanan</h2>
+  <table id="dbTable">
+    <thead>
+      <tr><th>Nama</th><th>Paket</th><th>Tanggal</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<footer>© 2025 Kyroproblematic - Semua Hak Dilindungi 💫</footer>
+
+<!-- Backsound -->
+<audio id="bgMusic" src="https://tmpfiles.org/dl/7683754/undefined.mp3" autoplay loop></audio>
+<button id="musicControl" onclick="toggleMusic()"><i class="fa-solid fa-volume-high"></i></button>
+
+<script>
+const panels = [
+  { name: "5GB Panel", price: "Rp5.000", desc: "Untuk bot kecil & ringan" },
+  { name: "6GB Panel", price: "Rp6.000", desc: "Ideal untuk bot menengah" },
+  { name: "7GB Panel", price: "Rp7.000", desc: "Kinerja stabil & handal" },
+  { name: "8GB Panel", price: "Rp8.000", desc: "Cocok untuk developer aktif" },
+  { name: "9GB Panel", price: "Rp9.000", desc: "Performa tinggi & uptime maksimal" },
+  { name: "10GB Panel", price: "Rp10.000", desc: "Untuk proyek besar & tim" },
+  { name: "Unlimited Panel", price: "Rp15.000", desc: "Tanpa batas performa!" }
+];
+
+const store = document.getElementById('store');
+panels.forEach(p => {
+  const div = document.createElement('div');
+  div.className = 'item';
+  div.innerHTML = `<h2>${p.name}</h2><p>${p.desc}</p><div class='price'>${p.price}</div>
+  <button class='buy' onclick="addOrder('${p.name}', '${p.price}')">Beli Sekarang</button>`;
+  store.appendChild(div);
+});
+
+function showSection(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('header button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+function addOrder(name, price) {
+  const buyer = prompt("Masukkan nama pembeli:");
+  if (!buyer) return alert("Nama tidak boleh kosong!");
+  const date = new Date().toLocaleDateString();
+  const data = { buyer, name, price, date };
+  let db = JSON.parse(localStorage.getItem('orders') || '[]');
+  db.push(data);
+  localStorage.setItem('orders', JSON.stringify(db));
+  alert("Pesanan berhasil ditambahkan ke database!");
+  loadDB();
+}
+
+function loadDB() {
+  const db = JSON.parse(localStorage.getItem('orders') || '[]');
+  const tbody = document.querySelector('#dbTable tbody');
+  tbody.innerHTML = '';
+  db.forEach(d => {
+    tbody.innerHTML += `<tr><td>${d.buyer}</td><td>${d.name}</td><td>${d.date}</td></tr>`;
+  });
+}
+
+loadDB();
+
+// 🎵 Kontrol musik
+const music = document.getElementById('bgMusic');
+const btn = document.getElementById('musicControl');
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play();
+    btn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+  } else {
+    music.pause();
+    btn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+  }
+}
+</script>
+</body>
+</html>
